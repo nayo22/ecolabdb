@@ -1,0 +1,65 @@
+### Database Tasks Implementation
+### Based on the tasks from the image
+
+### Setup Database (Run this first)
+GET http://localhost:5050/api/database/setup
+
+### Task 1: Obtener todos los registros de una tabla (Get all records from a table)
+GET http://localhost:5050/api/database/products
+
+### Task 2: Filtrar por una condición simple (Filter by a simple condition)
+### Get products with price < 50
+GET http://localhost:5050/api/database/products/price?maxPrice=50
+
+### Task 3: Seleccionar campos específicos (Select specific fields)
+### Get only username and email from users
+GET http://localhost:5050/api/database/users/fields?fields=username,email
+
+### Task 4: Ordenar resultados por una columna (Order results by a column)
+### Get orders ordered by created_at desc
+GET http://localhost:5050/api/database/orders/ordered
+
+### Task 6: Filtrar por múltiples condiciones (Filter by multiple conditions)
+### Get products with price > 30 AND category = Electronics
+GET http://localhost:5050/api/database/products/filter?minPrice=30&category=Electronics
+
+### Task 7: Buscar por texto parcial (like) (Search by partial text)
+### Get posts with title containing "tutorial"
+GET http://localhost:5050/api/database/posts/search?searchTerm=tutorial
+
+### Task 8: Paginación con limit y offset (Pagination with limit and offset)
+### Get first 10 products (page 1)
+GET http://localhost:5050/api/database/products/paginated?limit=10&offset=0
+
+### Get next 10 products (page 2)
+GET http://localhost:5050/api/database/products/paginated?limit=10&offset=10
+
+### Get next 10 products (page 3)
+GET http://localhost:5050/api/database/products/paginated?limit=10&offset=20
+
+### Task 9: Traer registros relacionados con el usuario actual (Retrieve records related to current user)
+### Get products for user 1
+GET http://localhost:5050/api/database/products/user/1
+
+### Get products for user 2
+GET http://localhost:5050/api/database/products/user/2
+
+### Get products for user 3
+GET http://localhost:5050/api/database/products/user/3
+
+### Additional test queries
+
+### Test different price filters
+GET http://localhost:5050/api/database/products/price?maxPrice=30
+
+### Test different categories
+GET http://localhost:5050/api/database/products/filter?minPrice=20&category=Books
+
+### Test different search terms
+GET http://localhost:5050/api/database/posts/search?searchTerm=guide
+
+### Test different user fields
+GET http://localhost:5050/api/database/users/fields?fields=username
+
+### Test pagination with different limits
+GET http://localhost:5050/api/database/products/paginated?limit=5&offset=0

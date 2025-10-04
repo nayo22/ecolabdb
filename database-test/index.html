@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Database Tasks Test</title>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<div class="container">
+			<header>
+				<h1>Database Tasks Implementation</h1>
+				<p>Prueba todas las operaciones de base de datos implementadas</p>
+			</header>
+
+			<div class="setup-section">
+				<h2>1. Configuración Inicial</h2>
+				<button id="setupBtn" class="btn btn-primary">Configurar Base de Datos</button>
+				<div id="setupResult" class="result"></div>
+			</div>
+
+			<div class="tasks-grid">
+				<div class="task-card">
+					<h3>Tarea 1: Obtener todos los registros</h3>
+					<p>Obtener todos los productos de la tabla products</p>
+					<button onclick="testTask1()" class="btn">Obtener Productos</button>
+					<div id="task1Result" class="result"></div>
+				</div>
+
+				<div class="task-card">
+					<h3>Tarea 2: Filtrar por condición simple</h3>
+					<p>Productos con precio menor a 50</p>
+					<input type="number" id="maxPrice" value="50" placeholder="Precio máximo" />
+					<button onclick="testTask2()" class="btn">Filtrar por Precio</button>
+					<div id="task2Result" class="result"></div>
+				</div>
+
+				<div class="task-card">
+					<h3>Tarea 3: Seleccionar campos específicos</h3>
+					<p>Obtener solo username y email de usuarios</p>
+					<button onclick="testTask3()" class="btn">Obtener Campos</button>
+					<div id="task3Result" class="result"></div>
+				</div>
+
+				<div class="task-card">
+					<h3>Tarea 4: Ordenar resultados</h3>
+					<p>Órdenes ordenadas por fecha de creación (desc)</p>
+					<button onclick="testTask4()" class="btn">Obtener Órdenes</button>
+					<div id="task4Result" class="result"></div>
+				</div>
+
+				<div class="task-card">
+					<h3>Tarea 6: Múltiples condiciones</h3>
+					<p>Productos con precio > 30 Y categoría = Electronics</p>
+					<input type="number" id="minPrice" value="30" placeholder="Precio mínimo" />
+					<input type="text" id="category" value="Electronics" placeholder="Categoría" />
+					<button onclick="testTask6()" class="btn">Filtrar Múltiples</button>
+					<div id="task6Result" class="result"></div>
+				</div>
+
+				<div class="task-card">
+					<h3>Tarea 7: Búsqueda por texto parcial</h3>
+					<p>Posts que contengan "tutorial" en el título</p>
+					<input type="text" id="searchTerm" value="tutorial" placeholder="Término de búsqueda" />
+					<button onclick="testTask7()" class="btn">Buscar Posts</button>
+					<div id="task7Result" class="result"></div>
+				</div>
+
+				<div class="task-card">
+					<h3>Tarea 8: Paginación</h3>
+					<p>Productos con paginación (10 por página)</p>
+					<div class="pagination-controls">
+						<button onclick="testTask8(0)" class="btn">Página 1</button>
+						<button onclick="testTask8(10)" class="btn">Página 2</button>
+						<button onclick="testTask8(20)" class="btn">Página 3</button>
+					</div>
+					<div id="task8Result" class="result"></div>
+				</div>
+
+				<div class="task-card">
+					<h3>Tarea 9: Registros por usuario</h3>
+					<p>Productos asociados a un usuario específico</p>
+					<input type="number" id="userId" value="1" placeholder="ID de Usuario" />
+					<button onclick="testTask9()" class="btn">Obtener por Usuario</button>
+					<div id="task9Result" class="result"></div>
+				</div>
+			</div>
+
+			<div class="all-tasks">
+				<h2>Ejecutar Todas las Tareas</h2>
+				<button onclick="runAllTasks()" class="btn btn-success">Ejecutar Todas las Tareas</button>
+				<div id="allTasksResult" class="result"></div>
+			</div>
+		</div>
+
+		<script src="app.js"></script>
+	</body>
+</html>
